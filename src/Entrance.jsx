@@ -5,9 +5,12 @@ export default function Entrance() {
   // TODO: call signup when form is submitted
   const { signup } = useAuth();
 
-  const userSignUp = (formData) => {
-    const name = formData.get("name");
-    signup(name);
+  const userSignUp = (FormData) => {
+    const obj = {
+      name: FormData.get("name"),
+      password: FormData.get("password"),
+    };
+    signup(obj);
   };
 
   return (
@@ -27,6 +30,10 @@ export default function Entrance() {
         <label>
           Name
           <input name="name" />
+        </label>
+        <label>
+          Password
+          <input name="password" />
         </label>
         <button>Respond</button>
       </form>
